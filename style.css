@@ -1,0 +1,94 @@
+/* Estilos para el cuerpo y el contenedor principal */
+body {
+    margin: 0;
+    /* Un fondo oscuro para que las flores amarillas resalten */
+    background-color: #1a1a2e; 
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+#flower-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+/* Estilo para cada flor individual */
+.flower {
+    position: absolute;
+    width: 80px; /* Ancho de la flor */
+    height: 80px; /* Alto de la flor */
+    /* La flor empieza escalada a 0 y se centra en su posición */
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+    /* La animación 'grow' se aplicará a cada flor */
+    animation: grow 1s ease-out forwards;
+    /* El retraso de la animación se calculará con JavaScript */
+}
+
+/* Animación de crecimiento */
+@keyframes grow {
+    to {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+}
+
+/* --- Estructura de la flor (pétalos y centro) --- */
+
+.flower-head {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.center {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #805b36; /* Café */
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+}
+
+.petal {
+    position: absolute;
+    width: 30px;
+    height: 40px;
+    background: #ffc300; /* Amarillo brillante */
+    border: 1px solid #ffbf00;
+    border-radius: 50% 50% 0 0;
+    top: 50%;
+    left: 50%;
+    transform-origin: bottom center;
+}
+
+/* Posicionamiento de 6 pétalos en círculo */
+.p1 { transform: translate(-50%, -100%) rotate(0deg); }
+.p2 { transform: translate(-50%, -100%) rotate(60deg); }
+.p3 { transform: translate(-50%, -100%) rotate(120deg); }
+.p4 { transform: translate(-50%, -100%) rotate(180deg); }
+.p5 { transform: translate(-50%, -100%) rotate(240deg); }
+.p6 { transform: translate(-50%, -100%) rotate(300deg); }
+
+/* --- Media Query para Responsividad en Móviles --- */
+@media (max-width: 767px) {
+    .flower {
+        width: 50px;
+        height: 50px;
+    }
+
+    .center {
+        width: 12px;
+        height: 12px;
+    }
+
+    .petal {
+        width: 18px;
+        height: 25px;
+    }
+}
